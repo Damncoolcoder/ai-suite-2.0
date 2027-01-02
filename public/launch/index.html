@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Suite 2.0 — Interactive Product Launch Keynote</title>
+  <style>
+    :root {
+      --bg: #05070e;
+      --surface: #0b1020;
+      --surface-2: #11182c;
+      --surface-glass: rgba(11, 16, 32, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(129, 140, 248, 0.38);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --accent-3: #a855f7;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --danger: #f43f5e;
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: radial-gradient(circle at 18% 0%, #161d3a 0%, #070a14 48%, #04060c 100%);
+      color: var(--text);
+      font-family: var(--font);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 20px 18px;
+      gap: 14px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #22d3ee 60%, #a855f7);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      box-shadow: 0 0 24px rgba(99, 102, 241, 0.45);
+    }
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-pill {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.36);
+      color: #67e8f9;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 8px #22d3ee;
+      animation: pulseDot 1.6s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.75); }
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .audio-source-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #6ee7b7;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .audio-source-badge.fallback {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(148, 163, 184, 0.34);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border-color: rgba(129, 140, 248, 0.55);
+      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.35);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #818cf8, #6366f1);
+    }
+    .btn-rec {
+      border-color: rgba(244, 63, 94, 0.45);
+      background: rgba(244, 63, 94, 0.12);
+      color: #fda4af;
+    }
+    .btn-rec.recording {
+      background: #e11d48;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(225, 29, 72, 0.55);
+      animation: pulseRec 1.2s infinite;
+    }
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.78; }
+    }
+
+    /* Main Workspace Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Cinema Stage Card */
+    .cinema-card {
+      background: #060913;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(99, 102, 241, 0.14);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #03050a;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Ambient Glow + Screenshot Layers */
+    .stage-bg-glow {
+      position: absolute;
+      inset: -15%;
+      background: radial-gradient(circle at 30% 25%, rgba(99, 102, 241, 0.24), transparent 52%),
+                  radial-gradient(circle at 75% 75%, rgba(34, 211, 238, 0.18), transparent 48%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .shot-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 9s linear;
+      z-index: 2;
+      will-change: transform, opacity;
+    }
+    .shot-layer.active {
+      opacity: 1;
+    }
+
+    .stage-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(4, 6, 14, 0.72) 0%, rgba(4, 6, 14, 0.06) 18%, rgba(4, 6, 14, 0.06) 72%, rgba(4, 6, 14, 0.88) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Top Stage HUD */
+    .stage-hud-top {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 8;
+      pointer-events: none;
+    }
+    .scene-pill {
+      pointer-events: auto;
+      background: rgba(6, 10, 22, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(14px);
+      border-radius: 12px;
+      padding: 8px 13px;
+      max-width: 72%;
+    }
+    .scene-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #67e8f9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scene-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-top: 2px;
+      color: #fff;
+    }
+
+    .stage-stat-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .stat-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(6, 10, 22, 0.78);
+      border: 1px solid rgba(129, 140, 248, 0.34);
+      color: #e0e7ff;
+      backdrop-filter: blur(12px);
+    }
+
+    /* Feature Spotlight Card (for chapters sharing a shot like Podcast/Email) */
+    .spotlight-banner {
+      position: absolute;
+      top: 78px;
+      right: 18px;
+      width: 310px;
+      background: rgba(9, 14, 30, 0.88);
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      border-radius: 14px;
+      padding: 13px 14px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      z-index: 9;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+      pointer-events: none;
+      transition: all 0.38s ease;
+    }
+    .spotlight-banner.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .spotlight-banner h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #67e8f9;
+      margin-bottom: 5px;
+    }
+    .spotlight-banner p {
+      font-size: 12px;
+      line-height: 1.48;
+      color: #cbd5e1;
+    }
+    .spotlight-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 9px;
+    }
+    .spotlight-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.22);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: #c7d2fe;
+    }
+
+    /* Interactive Hotspots */
+    .hotspot-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .hotspot-layer.hidden { display: none; }
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-family: inherit;
+    }
+    .hotspot-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #67e8f9 0%, #6366f1 70%);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7), 0 0 18px rgba(99, 102, 241, 0.8);
+      animation: hotspotPulse 2.2s infinite;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      transition: transform 0.2s ease;
+    }
+    .hotspot:hover .hotspot-dot {
+      transform: scale(1.18);
+    }
+    @keyframes hotspotPulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(34, 211, 238, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+    }
+    .hotspot-label {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(6, 10, 22, 0.88);
+      border: 1px solid rgba(103, 232, 249, 0.42);
+      color: #f8fafc;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Hotspot Inspector Modal inside Stage */
+    .inspector-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.94);
+      width: min(440px, 88%);
+      background: rgba(8, 13, 28, 0.94);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(22px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      z-index: 22;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    .inspector-card.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .inspector-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #22d3ee;
+    }
+    .inspector-card h3 {
+      font-size: 17px;
+      margin: 4px 0 8px;
+    }
+    .inspector-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+    .inspector-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Glowing Animated Laser Pointer + Ripple */
+    .laser-pointer {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 14;
+      pointer-events: none;
+      transform: translate(-8px, -6px);
+      transition: left 1.15s cubic-bezier(0.22, 1, 0.36, 1), top 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.95));
+    }
+    .pointer-tag {
+      position: absolute;
+      left: 26px;
+      top: 18px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.95), rgba(14, 165, 233, 0.95));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    }
+    .click-ripple {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2.5px solid #22d3ee;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.9);
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 13;
+    }
+    .click-ripple.fire {
+      animation: rippleOut 0.85s ease-out forwards;
+    }
+    @keyframes rippleOut {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+    }
+
+    /* Nova AI Launch Host PiP + Captions Bottom HUD */
+    .stage-hud-bottom {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      z-index: 15;
+      pointer-events: none;
+    }
+    .nova-pip {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px 8px 9px;
+      border-radius: 14px;
+      background: rgba(8, 12, 26, 0.86);
+      border: 1px solid rgba(129, 140, 248, 0.42);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+    }
+    .nova-avatar-wrap {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .nova-ring {
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #6366f1, #22d3ee, #a855f7, #6366f1);
+      opacity: 0.4;
+      transition: opacity 0.25s ease;
+    }
+    .nova-pip.speaking .nova-ring {
+      opacity: 1;
+      animation: spinRing 2.6s linear infinite;
+    }
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+    .nova-avatar {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #312e81, #0f172a 75%);
+      border: 2px solid #0b1020;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .nova-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nova-name {
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nova-role {
+      font-size: 10px;
+      color: #67e8f9;
+      font-weight: 600;
+    }
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 18px;
+    }
+    .wave-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #22d3ee, #818cf8);
+      transition: height 0.08s ease;
+    }
+
+    .caption-box {
+      flex: 1;
+      background: rgba(6, 10, 22, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 13px;
+      padding: 10px 14px;
+      backdrop-filter: blur(16px);
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: #f1f5f9;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.25s ease;
+    }
+    .caption-box.hidden { opacity: 0; }
+    .caption-sub {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    /* Hero Launch Splash Overlay */
+    .launch-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: radial-gradient(circle at 50% 35%, rgba(30, 41, 88, 0.82), rgba(4, 6, 14, 0.94));
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .launch-overlay.dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .launch-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      background: rgba(34, 211, 238, 0.1);
+      margin-bottom: 14px;
+    }
+    .launch-overlay h2 {
+      font-size: clamp(26px, 3.6vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 0%, #c7d2fe 50%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      max-width: 760px;
+      line-height: 1.1;
+    }
+    .launch-overlay p {
+      max-width: 620px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin: 12px 0 22px;
+    }
+    .launch-cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-launch-big {
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid rgba(165, 180, 252, 0.65);
+      background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 36px rgba(99, 102, 241, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-launch-big:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 46px rgba(34, 211, 238, 0.45);
+    }
+    .launch-specs {
+      display: flex;
+      gap: 18px;
+      margin-top: 22px;
+      font-size: 12px;
+      color: #94a3b8;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Transport & Timeline Bar */
+    .controls-bar {
+      padding: 12px 16px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .time-label {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      min-width: 38px;
+    }
+    .timeline-track {
+      position: relative;
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .timeline-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, #6366f1, #22d3ee);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .timeline-markers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .chapter-tick {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(5, 7, 14, 0.65);
+    }
+
+    .transport-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .transport-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .icon-btn.play-main {
+      width: 42px;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border-color: rgba(129, 140, 248, 0.6);
+    }
+    .toggle-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toggle-pill.active {
+      color: #67e8f9;
+      border-color: rgba(34, 211, 238, 0.42);
+      background: rgba(34, 211, 238, 0.12);
+    }
+
+    /* Right Side Panel: Chapters + Ask Nova */
+    .side-panel {
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 110px);
+    }
+    .panel-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .panel-tab {
+      padding: 12px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .panel-tab.active {
+      color: #fff;
+      border-bottom-color: #22d3ee;
+      background: rgba(34, 211, 238, 0.07);
+    }
+
+    .tab-body {
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 10px;
+      gap: 6px;
+      flex: 1;
+    }
+    .tab-body.active { display: flex; }
+
+    /* Chapter List */
+    .chapter-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 26px 1fr auto;
+      gap: 9px;
+      align-items: center;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+    .chapter-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border);
+    }
+    .chapter-item.active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(34, 211, 238, 0.12));
+      border-color: rgba(103, 232, 249, 0.45);
+    }
+    .chapter-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      color: #cbd5e1;
+    }
+    .chapter-item.active .chapter-num {
+      background: #22d3ee;
+      color: #04101d;
+    }
+    .chapter-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.28;
+    }
+    .chapter-tag {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .chapter-dur {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    /* Ask Nova Q&A Tab */
+    .qa-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .qa-bubble {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .qa-bubble.nova {
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      color: #e2e8f0;
+    }
+    .qa-bubble.user {
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: #ecfeff;
+      align-self: flex-end;
+      max-width: 90%;
+    }
+    .qa-jump {
+      margin-top: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #67e8f9;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 8px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .qa-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+    .qa-chip {
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .qa-chip:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      color: #fff;
+    }
+    .qa-form {
+      display: flex;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .qa-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: #fff;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .qa-input:focus {
+      border-color: #22d3ee;
+    }
+
+    /* Footer */
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 2px 4px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 10.5px;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">AI</div>
+        <div class="brand-text">
+          <h1>AI Suite 2.0 <span class="live-pill"><span class="live-dot"></span>Product Launch Keynote</span></h1>
+          <div class="brand-sub">Hosted by Nova AI Agent • 14 Studio Chapters • Real Gemini 2.5 Flash TTS &amp; 1600×900 Captures</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="audioSourceBadge" class="audio-source-badge">🎙️ Gemini 2.5 Flash TTS Ready</span>
+        <button id="recordBtn" class="btn btn-rec" title="Record live canvas + Gemini TTS audio to .WebM">⏺ Export .WebM</button>
+        <a href="/dashboard" class="btn btn-primary">Open Live Workspace →</a>
+      </div>
+    </header>
+
+    <!-- Main Stage + Side Panel -->
+    <main class="main-grid">
+      <section class="cinema-card">
+        <div id="stageViewport" class="stage-viewport">
+          <div class="stage-bg-glow"></div>
+
+          <!-- Dual Crossfade Image Layers -->
+          <img id="shotA" class="shot-layer active" src="./shots/01_landing_hero.png" alt="AI Suite 2.0 Launch Stage" />
+          <img id="shotB" class="shot-layer" src="./shots/02_command_center.png" alt="AI Suite 2.0 Launch Stage Next" />
+          <div class="stage-vignette"></div>
+
+          <!-- Top Stage HUD -->
+          <div class="stage-hud-top">
+            <div class="scene-pill">
+              <div class="scene-kicker">
+                <span id="hudChapterNum">CHAPTER 01 / 14</span>
+                <span>•</span>
+                <span id="hudCategory">LAUNCH KEYNOTE</span>
+              </div>
+              <div id="hudTitle" class="scene-title">AI Suite 2.0 — Multimodal AI Workspace</div>
+            </div>
+            <div id="hudChips" class="stage-stat-chips"></div>
+          </div>
+
+          <!-- Optional Feature Spotlight Banner -->
+          <div id="spotlightBanner" class="spotlight-banner">
+            <h4 id="spotlightHeading"></h4>
+            <p id="spotlightBody"></p>
+            <div id="spotlightTags" class="spotlight-tags"></div>
+          </div>
+
+          <!-- Interactive Clickable Hotspots -->
+          <div id="hotspotLayer" class="hotspot-layer"></div>
+
+          <!-- Hotspot Deep-Dive Inspector -->
+          <div id="inspectorCard" class="inspector-card">
+            <div class="inspector-badge">Interactive Feature Deep-Dive</div>
+            <h3 id="inspectorTitle">Feature</h3>
+            <p id="inspectorDesc"></p>
+            <div class="inspector-actions">
+              <button id="inspectorAskBtn" class="btn">Ask Nova More</button>
+              <button id="inspectorResumeBtn" class="btn btn-primary">Resume Keynote ▶</button>
+            </div>
+          </div>
+
+          <!-- Animated Glowing Laser Pointer -->
+          <div id="clickRipple" class="click-ripple"></div>
+          <div id="laserPointer" class="laser-pointer" style="left: 50%; top: 50%;">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M5 3L23 13.5L14.5 15.8L11.2 24L5 3Z" fill="#22D3EE" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <div id="pointerTag" class="pointer-tag">Nova Pointer</div>
+          </div>
+
+          <!-- Bottom HUD: Nova PiP + Live Captions -->
+          <div class="stage-hud-bottom">
+            <div id="novaPip" class="nova-pip">
+              <div class="nova-avatar-wrap">
+                <div class="nova-ring"></div>
+                <div class="nova-avatar">
+                  <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+                    <circle cx="21" cy="21" r="16" fill="url(#novaGrad)" opacity="0.28"/>
+                    <circle cx="21" cy="21" r="11" stroke="#67E8F9" stroke-width="1.5" opacity="0.7"/>
+                    <circle cx="16.5" cy="19.5" r="2.2" fill="#E0F2FE"/>
+                    <circle cx="25.5" cy="19.5" r="2.2" fill="#E0F2FE"/>
+                    <path id="novaMouth" d="M16.5 25.5C18.2 27.3 23.8 27.3 25.5 25.5" stroke="#67E8F9" stroke-width="2" stroke-linecap="round"/>
+                    <defs>
+                      <linearGradient id="novaGrad" x1="5" y1="5" x2="37" y2="37">
+                        <stop stop-color="#6366F1"/>
+                        <stop offset="1" stop-color="#22D3EE"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+              <div class="nova-meta">
+                <div class="nova-name">Nova <span class="nova-role">AI Launch Host</span></div>
+                <div id="waveform" class="waveform">
+                  <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                  <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                  <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                  <span class="wave-bar"></span>
+                </div>
+              </div>
+            </div>
+            <div id="captionBox" class="caption-box">
+              <span id="captionMain">Welcome to AI Suite 2.0 — 12 integrated AI studios in one unified workspace.</span>
+              <span id="captionSub" class="caption-sub">Click any pulsing cyan hotspot on the screen to pause and inspect architecture details.</span>
+            </div>
+          </div>
+
+          <!-- Hero Launch Splash Overlay -->
+          <div id="launchOverlay" class="launch-overlay">
+            <div class="launch-eyebrow">Official Interactive Release Event</div>
+            <h2>Meet AI Suite 2.0.<br/>Twelve Studios. One Router.</h2>
+            <p>
+              Experience a guided product launch narrated by <strong>Nova</strong> using real
+              <strong>Gemini 2.5 Flash TTS</strong> studio voiceover across 14 choreographed chapters — complete with live pointer highlights, clickable feature hotspots, and interactive Q&amp;A.
+            </p>
+            <div class="launch-cta-row">
+              <button id="startKeynoteBtn" class="btn-launch-big">▶ Watch Interactive Keynote (3:38)</button>
+              <button id="exploreOnlyBtn" class="btn" style="padding: 12px 18px; border-radius: 999px;">Browse Chapters Silently</button>
+            </div>
+            <div class="launch-specs">
+              <span>🎙️ 14 Gemini TTS Audio Tracks</span>
+              <span>🖼️ 10 Real 1600×900 UI Captures</span>
+              <span>🎯 Clickable Architecture Hotspots</span>
+              <span>💬 Live "Ask Nova" Agent</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transport Controls & Scrubber -->
+        <div class="controls-bar">
+          <div class="timeline-row">
+            <span id="currentTimeLabel" class="time-label">0:00</span>
+            <div id="timelineTrack" class="timeline-track" title="Click to jump anywhere in the 14-chapter launch keynote">
+              <div id="timelineFill" class="timeline-fill"></div>
+              <div id="timelineMarkers" class="timeline-markers"></div>
+            </div>
+            <span id="totalTimeLabel" class="time-label" style="text-align: right;">3:38</span>
+          </div>
+
+          <div class="transport-row">
+            <div class="transport-group">
+              <button id="prevBtn" class="icon-btn" title="Previous Chapter (←)">⏮</button>
+              <button id="playPauseBtn" class="icon-btn play-main" title="Play / Pause (Space)">▶</button>
+              <button id="nextBtn" class="icon-btn" title="Next Chapter (→)">⏭</button>
+              <button id="speedBtn" class="toggle-pill" title="Cycle Playback Speed">1.0×</button>
+              <button id="muteBtn" class="toggle-pill" title="Mute / Unmute Voiceover">🔊 Voice On</button>
+            </div>
+
+            <div class="transport-group">
+              <button id="hotspotsToggle" class="toggle-pill active" title="Toggle Interactive Hotspots (H)">🎯 Hotspots</button>
+              <button id="captionsToggle" class="toggle-pill active" title="Toggle Subtitles (C)">CC Captions</button>
+              <button id="fullscreenBtn" class="toggle-pill" title="Fullscreen Stage (F)">⛶ Fullscreen</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Side Panel: Chapters + Ask Nova -->
+      <aside class="side-panel">
+        <div class="panel-tabs">
+          <button class="panel-tab active" data-tab="chapters">📑 14 Chapters</button>
+          <button class="panel-tab" data-tab="ask">🤖 Ask Nova</button>
+        </div>
+
+        <div id="tab-chapters" class="tab-body active"></div>
+
+        <div id="tab-ask" class="tab-body">
+          <div id="qaMessages" class="qa-messages">
+            <div class="qa-bubble nova">
+              <strong>Hi, I'm Nova!</strong> Ask me anything about AI Suite 2.0's architecture, multi-provider router, Universal BYOK, Lyria Sung Songs, PDF BM25 RAG, or how to deploy it — I can also jump straight to the matching keynote chapter.
+            </div>
+          </div>
+          <div class="qa-chips">
+            <button class="qa-chip" data-q="How does the multi-provider router and Universal BYOK work?">Universal BYOK</button>
+            <button class="qa-chip" data-q="How does Sung Song generation with lyrics work?">Sung Songs &amp; Music</button>
+            <button class="qa-chip" data-q="How does Document RAG prevent hallucinations?">PDF BM25 RAG</button>
+            <button class="qa-chip" data-q="What makes Smart Quiz 2.0 universal for everyone?">Smart Quiz 2.0</button>
+            <button class="qa-chip" data-q="How does Video Studio generate real motion videos?">Video Studio 2.0</button>
+          </div>
+          <form id="qaForm" class="qa-form">
+            <input id="qaInput" class="qa-input" type="text" placeholder="Ask Nova about any feature..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer-bar">
+      <div>Shortcuts: <span class="kbd">Space</span> Play/Pause • <span class="kbd">←</span>/<span class="kbd">→</span> Chapters • <span class="kbd">H</span> Hotspots • <span class="kbd">C</span> Captions • <span class="kbd">F</span> Fullscreen</div>
+      <div>AI Suite 2.0 • GitHub: <a href="https://github.com/Damncoolcoder/ai-suite-2.0" target="_blank" rel="noreferrer" style="color:#67e8f9;">Damncoolcoder/ai-suite-2.0</a></div>
+    </footer>
+  </div>
+
+  <!-- Hidden audio element + offscreen recorder canvas -->
+  <audio id="voiceAudio" preload="auto"></audio>
+  <canvas id="exportCanvas" width="1280" height="720" style="display:none;"></canvas>
+
+  <script>
+    const CHAPTERS = [
+      {
+        id: "01_intro",
+        num: "01",
+        category: "LAUNCH KEYNOTE",
+        title: "AI Suite 2.0 — Multimodal AI Workspace",
+        audio: "./audio/01_intro.mp3",
+        shot: "./shots/01_landing_hero.png",
+        duration: 14.97,
+        kenBurns: { from: "scale(1.02) translate(0%, 0%)", to: "scale(1.09) translate(-1.8%, -1.2%)" },
+        chips: ["12 AI Studios", "Multi-Provider Router", "Universal BYOK"],
+        caption: "Welcome to AI Suite 2.0 — 12 integrated AI studios in one unified workspace.",
+        narration: "Welcome to AI Suite 2.0 — a complete, multimodal AI workspace uniting twelve specialized studios, real-time streaming, and a multi-provider AI router. Let's jump right into the dashboard.",
+        waypoints: [
+          { t: 0.08, x: 50, y: 34, label: "AI Suite 2.0 Hero", click: false },
+          { t: 0.42, x: 42, y: 58, label: "12 Integrated Studios", click: true },
+          { t: 0.75, x: 64, y: 66, label: "Launch Command Center", click: true }
+        ],
+        hotspots: [
+          { x: 34, y: 42, title: "Unified Next.js 15 + Spring Boot 3.4 Architecture", desc: "11 hardened /api/v2/* Next.js routes run standalone alongside an optional Spring Boot 3.4 backend with JWT verification, rate limiting, and zero hardcoded secrets." },
+          { x: 68, y: 58, title: "Universal BYOK & Zero-Lock-In Fallback", desc: "Click the API Keys icon in the navbar to supply your own Gemini, OpenAI, or Ollama keys in sessionStorage — and even without keys, Pollinations and offline synth engines keep creative studios working." }
+        ]
+      },
+      {
+        id: "02_dashboard",
+        num: "02",
+        category: "COMMAND CENTER",
+        title: "Command Center & Multi-Provider Router",
+        audio: "./audio/02_dashboard.mp3",
+        shot: "./shots/02_command_center.png",
+        duration: 18.49,
+        kenBurns: { from: "scale(1.03) translate(0%, 0%)", to: "scale(1.1) translate(1.8%, -1.5%)" },
+        chips: ["Gemini 3.5 Flash", "Ollama Local", "Live Telemetry"],
+        caption: "Live KPI telemetry, Quick Launch bar, and instant model switching across Gemini, OpenAI, Ollama & Spring AI.",
+        narration: "Inside the Command Center, you see live workspace telemetry, a quick launch bar, and all twelve studios at a glance. Up top, the live model switcher lets you route between Gemini 3.5 Flash, Flash-Lite, local Ollama, or Spring AI with one click.",
+        waypoints: [
+          { t: 0.12, x: 76, y: 12, label: "Live Model Switcher", click: true },
+          { t: 0.45, x: 38, y: 33, label: "Workspace KPI Telemetry", click: false },
+          { t: 0.76, x: 56, y: 68, label: "12 Studio Launch Cards", click: true }
+        ],
+        hotspots: [
+          { x: 76, y: 14, title: "Multi-Provider AI Router (lib/ai-router.ts)", desc: "Routes requests seamlessly across Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, OpenAI, Ollama local LLMs, and Spring AI with automatic graceful fallback." },
+          { x: 40, y: 34, title: "Live Workspace Telemetry & JSON Backup", desc: "Tracks tool invocations, latency, and quiz mastery locally, with 1-click JSON Export & Restore so you never lose your chats, prompts, or quiz history." }
+        ]
+      },
+      {
+        id: "03_command_palette",
+        num: "03",
+        category: "POWER WORKFLOWS",
+        title: "Global Ctrl+K Command Palette & Theme Toggle",
+        audio: "./audio/03_command_palette.mp3",
+        shot: "./shots/02_command_center.png",
+        duration: 11.61,
+        kenBurns: { from: "scale(1.12) translate(-3%, 2%)", to: "scale(1.18) translate(2%, -2%)" },
+        chips: ["Ctrl+K Search", "Dark / Light Mode", "Prompt Library"],
+        caption: "Press Ctrl+K from anywhere to jump to studios, switch models, toggle Dark/Light mode, or launch prompts.",
+        narration: "Hit Control K anywhere to open the global command palette. Instantly search studios, switch models, toggle dark and light themes, or launch saved prompt templates without touching the mouse.",
+        spotlight: {
+          heading: "⌨️ Keyboard-First Navigation",
+          body: "Press Ctrl+K (or Cmd+K) on any screen to fuzzy-search all 12 studios, flip between Dark & Light themes, switch LLM providers, or inject saved prompts instantly.",
+          tags: ["Ctrl+K Palette", "Semantic Themes", "Zero-Latency Nav"]
+        },
+        waypoints: [
+          { t: 0.15, x: 52, y: 12, label: "Ctrl+K Quick Command", click: true },
+          { t: 0.55, x: 86, y: 12, label: "Theme & BYOK Keys", click: true },
+          { t: 0.85, x: 22, y: 26, label: "Instant Studio Jump", click: false }
+        ],
+        hotspots: [
+          { x: 54, y: 14, title: "Global Command Palette", desc: "Available from every studio route with fuzzy filtering for tools, model presets, and saved prompt templates." }
+        ]
+      },
+      {
+        id: "04_conversation",
+        num: "04",
+        category: "CONVERSATION 2.0",
+        title: "Conversation Studio 2.0 — Vision & Voice",
+        audio: "./audio/04_conversation.mp3",
+        shot: "./shots/03_conversation_vision.png",
+        duration: 16.65,
+        kenBurns: { from: "scale(1.02) translate(0%, 0%)", to: "scale(1.09) translate(-1.5%, -1%)" },
+        chips: ["SSE Token Stream", "Multimodal Vision", "Hands-Free Voice"],
+        caption: "Persistent chat threads, real-time SSE token streaming, Vision image upload & Web Speech voice mode.",
+        narration: "Conversation Studio 2.0 brings persistent multi-thread chat with live token-by-token streaming. Drop in any screenshot for multimodal vision analysis, dictate with built-in voice input, or have responses read aloud.",
+        waypoints: [
+          { t: 0.12, x: 18, y: 38, label: "Persistent Threads", click: true },
+          { t: 0.45, x: 56, y: 42, label: "Multimodal Vision Analysis", click: true },
+          { t: 0.78, x: 74, y: 84, label: "Hands-Free Voice Mic & TTS", click: true }
+        ],
+        hotspots: [
+          { x: 56, y: 42, title: "Vision Upload + Live SSE Streaming", desc: "Drop screenshots, diagrams, or code photos directly into chat; tokens stream in real time via Server-Sent Events with Markdown + syntax highlighting." },
+          { x: 75, y: 84, title: "Hands-Free Voice Conversation Mode", desc: "Dictate with Web Speech recognition, auto-submit on pause, and listen to spoken replies hands-free." }
+        ]
+      },
+      {
+        id: "05_code",
+        num: "05",
+        category: "DEVELOPER STUDIO",
+        title: "Interactive Code Studio 2.0 & Live Sandbox",
+        audio: "./audio/05_code.mp3",
+        shot: "./shots/04_code_sandbox.png",
+        duration: 16.53,
+        kenBurns: { from: "scale(1.02) translate(0%, 0%)", to: "scale(1.09) translate(-2%, 0.5%)" },
+        chips: ["Live HTML/JS Sandbox", "1-Click Refactor", "Unit Test Gen"],
+        caption: "Syntax-highlighted generation, 1-click Explain / Refactor / Unit Tests, and an embedded Live HTML/JS Preview.",
+        narration: "Code Studio 2.0 generates syntax-highlighted production code with one-click Explain, Refactor, Bug Audit, and Unit Test actions. For web prototypes, toggle Live Preview to run the generated app right inside an isolated sandbox.",
+        waypoints: [
+          { t: 0.15, x: 30, y: 24, label: "Explain / Refactor / Audit", click: true },
+          { t: 0.5, x: 34, y: 58, label: "Syntax-Highlighted Output", click: false },
+          { t: 0.78, x: 74, y: 52, label: "Live Isolated Preview Sandbox", click: true }
+        ],
+        hotspots: [
+          { x: 30, y: 25, title: "One-Click Engineering Actions", desc: "Run Explain, Refactor, Bug Audit, and Unit Tests against any generated snippet without rewriting prompts." },
+          { x: 74, y: 52, title: "Sandboxed Live Preview iframe", desc: "HTML, CSS, and interactive JavaScript apps execute immediately inside a secure sandboxed preview pane side-by-side with the code." }
+        ]
+      },
+      {
+        id: "06_docs_rag",
+        num: "06",
+        category: "DOCUMENT INTELLIGENCE",
+        title: "Document RAG Studio — Chat With Your Docs",
+        audio: "./audio/06_docs_rag.mp3",
+        shot: "./shots/05_doc_rag_citations.png",
+        duration: 15.29,
+        kenBurns: { from: "scale(1.02) translate(0%, 0%)", to: "scale(1.09) translate(1.5%, -1.5%)" },
+        chips: ["Real PDF Upload", "BM25 Chunk Ranking", "Inline Citations"],
+        caption: "Upload PDFs, notes or papers, auto-chunk with BM25/TF-IDF ranking, and get grounded answers with inline citations.",
+        narration: "In Document RAG Studio, upload or paste your papers, specs, or study notes. The engine chunks and ranks the most relevant passages, delivering grounded answers with clickable inline source citations and relevance scores.",
+        waypoints: [
+          { t: 0.15, x: 24, y: 36, label: "PDF / TXT / MD Ingestion", click: true },
+          { t: 0.5, x: 60, y: 44, label: "Grounded Answer + Citations", click: true },
+          { t: 0.8, x: 64, y: 74, label: "BM25 Relevance Scores", click: false }
+        ],
+        hotspots: [
+          { x: 24, y: 36, title: "Real PDF Parsing via pdf-parse", desc: "Upload real .pdf, .md, or .txt files through /api/v2/rag/parse-pdf — no external vector database required." },
+          { x: 62, y: 50, title: "BM25 Grounded Inline Citations [1] [2]", desc: "Each retrieved chunk is scored with BM25/TF-IDF and attached directly to the model prompt so answers cite exact passages." }
+        ]
+      },
+      {
+        id: "07_agent",
+        num: "07",
+        category: "AUTONOMOUS AGENTS",
+        title: "Agentic Workflow Studio",
+        audio: "./audio/07_agent.mp3",
+        shot: "./shots/06_agent_workflows.png",
+        duration: 16.45,
+        kenBurns: { from: "scale(1.02) translate(0%, 0%)", to: "scale(1.09) translate(-1.5%, -1.5%)" },
+        chips: ["3-Step Pipeline", "Spec → Code → Email", "Markdown Export"],
+        caption: "Autonomous 3-step cross-tool pipelines — from a single goal to spec, starter code, and launch email.",
+        narration: "Need multi-step execution? Agentic Workflow Studio chains three specialized AI steps from a single goal — turning a product idea into a technical spec, a starter prototype, and a ready-to-send launch email, exportable to Markdown.",
+        waypoints: [
+          { t: 0.14, x: 35, y: 24, label: "Single Goal Prompt", click: true },
+          { t: 0.45, x: 32, y: 58, label: "Step 1 → Step 2 → Step 3 Chain", click: true },
+          { t: 0.8, x: 76, y: 32, label: "Export Full Run to Markdown", click: true }
+        ],
+        hotspots: [
+          { x: 35, y: 56, title: "Deterministic 3-Step Autonomous Orchestrator", desc: "Each agent step passes structured context forward — Architect Spec feeds Starter Prototype Code, which feeds Launch Announcement Copy." }
+        ]
+      },
+      {
+        id: "08_arena",
+        num: "08",
+        category: "BENCHMARKING",
+        title: "Model Arena — Head-to-Head Evaluation",
+        audio: "./audio/08_arena.mp3",
+        shot: "./shots/07_model_arena.png",
+        duration: 13.61,
+        kenBurns: { from: "scale(1.02) translate(0%, 0%)", to: "scale(1.08) translate(1.2%, -1.2%)" },
+        chips: ["Parallel Race", "Latency & CPS", "Win-Rate Leaderboard"],
+        caption: "Benchmark two models in parallel on latency, speed, and quality, then vote to build your leaderboard.",
+        narration: "Model Arena runs two models side by side on the exact same prompt. Compare response latency and character speed in real time, vote on the better answer, and track your own win-rate leaderboard.",
+        waypoints: [
+          { t: 0.15, x: 30, y: 48, label: "Model A: Latency & Output", click: false },
+          { t: 0.5, x: 70, y: 48, label: "Model B: Side-by-Side Race", click: false },
+          { t: 0.8, x: 50, y: 78, label: "Vote & Win-Rate Leaderboard", click: true }
+        ],
+        hotspots: [
+          { x: 50, y: 74, title: "Blind-Style Parallel Evaluation", desc: "Measures exact first-byte latency, total duration, and chars/sec across Gemini 3.5 Flash, Flash-Lite, Ollama, and OpenAI." }
+        ]
+      },
+      {
+        id: "09_quiz",
+        num: "09",
+        category: "UNIVERSAL LEARNING",
+        title: "Smart Quiz 2.0 — Adaptive Learning for Everyone",
+        audio: "./audio/09_quiz.mp3",
+        shot: "./shots/09_smart_quiz_results.png",
+        duration: 16.09,
+        kenBurns: { from: "scale(1.02) translate(0%, 0%)", to: "scale(1.09) translate(-1.8%, -1%)" },
+        chips: ["8 Universal Domains", "Any Custom Topic", "Hints & Drill Weak Areas"],
+        caption: "8 everyday domains, any custom topic or study notes, timed interactive runner, AI explanations & weak-topic drills.",
+        narration: "Smart Quiz 2.0 builds custom quizzes across thirteen computer science and AI topics — or straight from your own pasted study notes. Submit to view your accuracy ring, per-question AI explanations, and weak-subtopic drills.",
+        spotlight: {
+          heading: "✨ Upgraded: Universal for Everyone",
+          body: "Expanded beyond CS/AI into 8 global domains (Science, History, Finance, Health, Pop Culture, Languages, General Trivia & Tech) + Custom Topic input, 50/50 AI Hints, Study Flashcards, and Streak Badges.",
+          tags: ["8 Domains", "Custom Any Topic", "50/50 Hints", "Flashcard Mode"]
+        },
+        waypoints: [
+          { t: 0.16, x: 30, y: 36, label: "Accuracy Ring & Mastery Score", click: true },
+          { t: 0.52, x: 64, y: 54, label: "Per-Question AI Explanations", click: false },
+          { t: 0.82, x: 46, y: 78, label: "1-Click Weak-Subtopic Drill", click: true }
+        ],
+        hotspots: [
+          { x: 30, y: 36, title: "Adaptive Mastery & Weak-Subtopic Drills", desc: "Tracks accuracy across sessions and generates targeted follow-up drills exclusively on the subtopics you missed." }
+        ]
+      },
+      {
+        id: "10_podcast",
+        num: "10",
+        category: "MEDIA INTELLIGENCE",
+        title: "Podcast Condenser 2.0",
+        audio: "./audio/10_podcast.mp3",
+        shot: "./shots/05_doc_rag_citations.png",
+        duration: 16.21,
+        kenBurns: { from: "scale(1.06) translate(-2%, 1%)", to: "scale(1.13) translate(2%, -2%)" },
+        chips: ["YouTube Transcripts", "Clickable Chapters", "Ask-the-Episode"],
+        caption: "Self-contained YouTube transcript extraction, timestamped chapters, key quotes, action items & Episode Q&A.",
+        narration: "Drop any YouTube link or transcript into Podcast Condenser 2.0. It distills long episodes into an executive brief, clickable timestamped chapters, key quotes, action items, and an interactive Ask-the-Episode chat.",
+        spotlight: {
+          heading: "🎧 Podcast Condenser 2.0",
+          body: "Paste any YouTube URL or raw transcript to extract an Executive Brief, clickable [MM:SS] chapters, quotable insights, action items, and an interactive Episode Q&A thread.",
+          tags: ["Zero Python Server Needed", "Timestamp Chapters", "Episode Q&A"]
+        },
+        waypoints: [
+          { t: 0.18, x: 26, y: 30, label: "Paste YouTube URL / Transcript", click: true },
+          { t: 0.55, x: 62, y: 45, label: "Executive Brief & Key Quotes", click: false },
+          { t: 0.82, x: 66, y: 72, label: "Ask-the-Episode Interactive Chat", click: true }
+        ],
+        hotspots: [
+          { x: 62, y: 45, title: "Self-Contained Next.js Transcript Engine", desc: "Extracts YouTube captions directly in /api/v2/podcast without requiring an external Flask microservice, with manual transcript paste fallback." }
+        ]
+      },
+      {
+        id: "11_email",
+        num: "11",
+        category: "PRODUCTIVITY",
+        title: "Email Composer 2.0",
+        audio: "./audio/11_email.mp3",
+        shot: "./shots/06_agent_workflows.png",
+        duration: 14.29,
+        kenBurns: { from: "scale(1.05) translate(2%, -1%)", to: "scale(1.12) translate(-2%, 1.5%)" },
+        chips: ["Tone & Length Controls", "Follow-Up Ideas", "Mailto + SMTP"],
+        caption: "Choose tone & length, generate editable subject + body + follow-up ideas, and open in mail or send via SMTP.",
+        narration: "Email Composer 2.0 crafts tailored emails by tone and length, generating an editable subject, body, and smart follow-up ideas — ready to copy, open in your mail client, or dispatch via SMTP.",
+        spotlight: {
+          heading: "✉️ Email Composer 2.0",
+          body: "Pick Professional, Persuasive, Friendly, or Executive tone, tune length, edit the structured subject & body inline, grab 3 smart follow-ups, and send via mailto or Spring Boot SMTP.",
+          tags: ["Tone Presets", "Editable Draft", "SMTP Dispatch"]
+        },
+        waypoints: [
+          { t: 0.2, x: 34, y: 34, label: "Tone & Length Selector", click: true },
+          { t: 0.55, x: 54, y: 55, label: "Editable Subject + Body", click: false },
+          { t: 0.82, x: 74, y: 74, label: "Copy / Mailto / SMTP Send", click: true }
+        ],
+        hotspots: [
+          { x: 54, y: 55, title: "Structured Draft + Smart Follow-Ups", desc: "Generates a clean subject line, polished email body, and 3 contextual follow-up ideas in one shot." }
+        ]
+      },
+      {
+        id: "12_image_beta",
+        num: "12",
+        category: "CREATIVE STUDIO",
+        title: "Image Studio 2.0 — Nano Banana Pro & 3",
+        audio: "./audio/12_image_beta.mp3",
+        shot: "./shots/08_creative_media_image.png",
+        duration: 14.69,
+        kenBurns: { from: "scale(1.02) translate(0%, 0%)", to: "scale(1.09) translate(-1.5%, -1.5%)" },
+        chips: ["Nano Banana Pro / 3", "Prompt Enhancer", "Lightbox Gallery"],
+        caption: "AI Prompt Enhancer, 6 artistic style presets, multi-engine Nano Banana Pro & 3 rendering, Lightbox & gallery.",
+        narration: "Now for our upgraded Beta Creative Studios. Image Studio 2.0 pairs an AI prompt enhancer and six style presets with Nano Banana 2 image generation, complete with fullscreen lightbox zoom and a saved gallery.",
+        waypoints: [
+          { t: 0.14, x: 26, y: 32, label: "AI Prompt Enhancer & Presets", click: true },
+          { t: 0.48, x: 64, y: 48, label: "Nano Banana Pro / 3 High-Res", click: true },
+          { t: 0.8, x: 68, y: 78, label: "Lightbox Zoom & PNG Download", click: false }
+        ],
+        hotspots: [
+          { x: 64, y: 48, title: "Multi-Engine Image Pipeline", desc: "Tries Gemini Nano Banana Pro / 3 / 3.1 Flash Image first for ultra-faithful prompt adherence, with Flux/Pollinations high-res fallback." }
+        ]
+      },
+      {
+        id: "13_music_video_beta",
+        num: "13",
+        category: "AUDIO & VIDEO LAB",
+        title: "Sung Song Studio, 5-Track Synth & Motion Video",
+        audio: "./audio/13_music_video_beta.mp3",
+        shot: "./shots/10_music_synth_studio.png",
+        duration: 20.01,
+        kenBurns: { from: "scale(1.02) translate(0%, 0%)", to: "scale(1.09) translate(1.8%, -1.2%)" },
+        chips: ["Google Lyria Sung Vocals", "5-Track Synth + WAV", "Real-Visual WebM Video"],
+        caption: "Google Lyria sung songs with lyrics, 5-track Web Audio synth with .WAV export, plus AI Motion Video Studio with .WebM export.",
+        narration: "Music Studio 2.0 composes four-track arrangements played live through a built-in Web Audio synthesizer with a sixty FPS visualizer and one-click WAV export. And Video Studio 2.0 directs animated multi-scene storyboards with voiceover and direct WebM video export.",
+        spotlight: {
+          heading: "🎤 Upgraded: Real Sung Songs + Motion Video",
+          body: "Music Studio now features a dedicated Song Generation mode powered by Google Lyria (singing your custom lyrics!) alongside a 5-track Lead Vocal + Backing Synth engine. Video Studio renders real AI visuals per scene with Ken Burns motion & WebM export.",
+          tags: ["Lyria Sung Vocals", "Timed Karaoke Lyrics", "AI Scene Visuals"]
+        },
+        waypoints: [
+          { t: 0.14, x: 30, y: 30, label: "Lyria Sung Song + Lyrics", click: true },
+          { t: 0.48, x: 62, y: 46, label: "60 FPS Visualizer & 5-Track Synth", click: true },
+          { t: 0.82, x: 74, y: 76, label: "1-Click .WAV & .WebM Export", click: true }
+        ],
+        hotspots: [
+          { x: 30, y: 30, title: "True Sung Song Generation (Lyria + Vocal Synth)", desc: "Generates real sung vocals over full instrumental backing using Google Lyria models, with a 5-track vocal formant synthesizer + timed lyrics fallback." },
+          { x: 68, y: 74, title: "Real-Visual Video Studio 2.0", desc: "Generates custom AI illustrations for every storyboard scene, animates them with Ken Burns pan/zoom, narrates via voiceover, and exports .WebM." }
+        ]
+      },
+      {
+        id: "14_analytics_outro",
+        num: "14",
+        category: "LAUNCH FINALE",
+        title: "Telemetry, Prompt Library & Ready to Build",
+        audio: "./audio/14_analytics_outro.mp3",
+        shot: "./shots/01_landing_hero.png",
+        duration: 12.93,
+        kenBurns: { from: "scale(1.08) translate(1.5%, -1%)", to: "scale(1.0) translate(0%, 0%)" },
+        chips: ["JSON Backup & Restore", "Open Source", "GitHub + Kaggle"],
+        caption: "Track tool usage, latency, quiz mastery, and launch reusable prompts — all powered by AI Suite 2.0.",
+        narration: "Finally, Telemetry and Prompts tracks your usage, latency, and quiz progress alongside a reusable prompt library. That's AI Suite 2.0 — fast, multimodal, and ready to build.",
+        waypoints: [
+          { t: 0.2, x: 50, y: 38, label: "AI Suite 2.0 — Ready to Build", click: false },
+          { t: 0.65, x: 50, y: 66, label: "Explore All 12 Studios Live", click: true }
+        ],
+        hotspots: [
+          { x: 50, y: 66, title: "Try AI Suite 2.0 Live Right Now", desc: "Click 'Open Live Workspace' in the top right to jump straight into your running Next.js + Spring Boot AI Suite 2.0 workspace." }
+        ]
+      }
+    ];
+
+    // Precompute cumulative chapter start times
+    let totalDuration = 0;
+    CHAPTERS.forEach((ch) => {
+      ch.startAt = totalDuration;
+      totalDuration += ch.duration;
+    });
+
+    // DOM refs
+    const audioEl = document.getElementById("voiceAudio");
+    const shotA = document.getElementById("shotA");
+    const shotB = document.getElementById("shotB");
+    const hudChapterNum = document.getElementById("hudChapterNum");
+    const hudCategory = document.getElementById("hudCategory");
+    const hudTitle = document.getElementById("hudTitle");
+    const hudChips = document.getElementById("hudChips");
+    const spotlightBanner = document.getElementById("spotlightBanner");
+    const spotlightHeading = document.getElementById("spotlightHeading");
+    const spotlightBody = document.getElementById("spotlightBody");
+    const spotlightTags = document.getElementById("spotlightTags");
+    const hotspotLayer = document.getElementById("hotspotLayer");
+    const inspectorCard = document.getElementById("inspectorCard");
+    const inspectorTitle = document.getElementById("inspectorTitle");
+    const inspectorDesc = document.getElementById("inspectorDesc");
+    const inspectorAskBtn = document.getElementById("inspectorAskBtn");
+    const inspectorResumeBtn = document.getElementById("inspectorResumeBtn");
+    const laserPointer = document.getElementById("laserPointer");
+    const pointerTag = document.getElementById("pointerTag");
+    const clickRipple = document.getElementById("clickRipple");
+    const novaPip = document.getElementById("novaPip");
+    const waveBars = Array.from(document.querySelectorAll(".wave-bar"));
+    const captionBox = document.getElementById("captionBox");
+    const captionMain = document.getElementById("captionMain");
+    const captionSub = document.getElementById("captionSub");
+    const launchOverlay = document.getElementById("launchOverlay");
+    const timelineTrack = document.getElementById("timelineTrack");
+    const timelineFill = document.getElementById("timelineFill");
+    const timelineMarkers = document.getElementById("timelineMarkers");
+    const currentTimeLabel = document.getElementById("currentTimeLabel");
+    const totalTimeLabel = document.getElementById("totalTimeLabel");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const speedBtn = document.getElementById("speedBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const hotspotsToggle = document.getElementById("hotspotsToggle");
+    const captionsToggle = document.getElementById("captionsToggle");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const audioSourceBadge = document.getElementById("audioSourceBadge");
+    const recordBtn = document.getElementById("recordBtn");
+    const chaptersTabBody = document.getElementById("tab-chapters");
+    const qaMessages = document.getElementById("qaMessages");
+    const qaForm = document.getElementById("qaForm");
+    const qaInput = document.getElementById("qaInput");
+
+    // State
+    let currentIdx = 0;
+    let isPlaying = false;
+    let activeShotIsA = true;
+    let playbackRate = 1.0;
+    let isMuted = false;
+    let usingFallbackTTS = false;
+    let fallbackStartTs = 0;
+    let fallbackElapsed = 0;
+    let lastWaypointIdx = -1;
+    let currentInspectorTopic = "";
+
+    // Web Audio Analyser for real audio-reactive waveform
+    let audioCtx = null;
+    let analyser = null;
+    let audioSourceNode = null;
+    let mediaDestNode = null;
+    let freqData = null;
+
+    function initAudioGraph() {
+      if (audioCtx) {
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return;
+      }
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        audioSourceNode = audioCtx.createMediaElementSource(audioEl);
+        mediaDestNode = audioCtx.createMediaStreamDestination();
+        audioSourceNode.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        audioSourceNode.connect(mediaDestNode);
+      } catch (err) {
+        console.warn("Web Audio graph fallback:", err);
+      }
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? "0" : ""}${r}`;
+    }
+
+    // Build timeline chapter ticks & sidebar chapter list
+    totalTimeLabel.textContent = fmtTime(totalDuration);
+    CHAPTERS.forEach((ch, idx) => {
+      if (idx > 0) {
+        const tick = document.createElement("div");
+        tick.className = "chapter-tick";
+        tick.style.left = `${(ch.startAt / totalDuration) * 100}%`;
+        timelineMarkers.appendChild(tick);
+      }
+
+      const item = document.createElement("button");
+      item.className = "chapter-item" + (idx === 0 ? " active" : "");
+      item.dataset.idx = idx;
+      item.innerHTML = `
+        <span class="chapter-num">${ch.num}</span>
+        <div>
+          <div class="chapter-title">${ch.title}</div>
+          <div class="chapter-tag">${ch.category}</div>
+        </div>
+        <span class="chapter-dur">${fmtTime(ch.duration)}</span>
+      `;
+      item.addEventListener("click", () => {
+        dismissOverlay();
+        loadChapter(idx, true);
+      });
+      chaptersTabBody.appendChild(item);
+    });
+
+    function dismissOverlay() {
+      launchOverlay.classList.add("dismissed");
+    }
+
+    function movePointer(x, y, label, triggerClick) {
+      laserPointer.style.left = `${x}%`;
+      laserPointer.style.top = `${y}%`;
+      pointerTag.textContent = label || "Nova";
+      if (triggerClick) {
+        clickRipple.style.left = `${x}%`;
+        clickRipple.style.top = `${y}%`;
+        clickRipple.classList.remove("fire");
+        void clickRipple.offsetWidth;
+        clickRipple.classList.add("fire");
+      }
+    }
+
+    function renderHotspots(ch) {
+      hotspotLayer.innerHTML = "";
+      (ch.hotspots || []).forEach((hs, i) => {
+        const btn = document.createElement("button");
+        btn.className = "hotspot";
+        btn.style.left = `${hs.x}%`;
+        btn.style.top = `${hs.y}%`;
+        btn.innerHTML = `
+          <span class="hotspot-dot">${i + 1}</span>
+          <span class="hotspot-label">${hs.title.split("(")[0].trim()}</span>
+        `;
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          pauseKeynote();
+          movePointer(hs.x, hs.y, hs.title.split("—")[0].trim(), true);
+          currentInspectorTopic = hs.title;
+          inspectorTitle.textContent = hs.title;
+          inspectorDesc.textContent = hs.desc;
+          inspectorCard.classList.add("open");
+        });
+        hotspotLayer.appendChild(btn);
+      });
+    }
+
+    function crossfadeShot(ch) {
+      const incoming = activeShotIsA ? shotB : shotA;
+      const outgoing = activeShotIsA ? shotA : shotB;
+      activeShotIsA = !activeShotIsA;
+
+      incoming.style.transition = "none";
+      incoming.src = ch.shot;
+      incoming.style.transform = ch.kenBurns.from;
+      void incoming.offsetWidth;
+
+      incoming.style.transition = `opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform ${Math.max(8, ch.duration)}s linear`;
+      incoming.classList.add("active");
+      outgoing.classList.remove("active");
+      requestAnimationFrame(() => {
+        incoming.style.transform = ch.kenBurns.to;
+      });
+    }
+
+    function stopSpeechFallback() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+    }
+
+    function speakFallback(ch) {
+      usingFallbackTTS = true;
+      fallbackElapsed = 0;
+      fallbackStartTs = performance.now();
+      audioSourceBadge.textContent = "🗣️ Web Speech Fallback (Sign in for Gemini MP3)";
+      audioSourceBadge.classList.add("fallback");
+      stopSpeechFallback();
+      if (!isMuted && "speechSynthesis" in window) {
+        const u = new SpeechSynthesisUtterance(ch.narration);
+        u.rate = playbackRate;
+        u.pitch = 1.03;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function loadChapter(idx, autoPlay) {
+      currentIdx = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
+      const ch = CHAPTERS[currentIdx];
+      lastWaypointIdx = -1;
+      inspectorCard.classList.remove("open");
+      stopSpeechFallback();
+
+      // Update sidebar active state
+      document.querySelectorAll(".chapter-item").forEach((el, i) => {
+        el.classList.toggle("active", i === currentIdx);
+        if (i === currentIdx) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      });
+
+      // Update Stage HUD
+      hudChapterNum.textContent = `CHAPTER ${ch.num} / ${CHAPTERS.length}`;
+      hudCategory.textContent = ch.category;
+      hudTitle.textContent = ch.title;
+      hudChips.innerHTML = ch.chips.map((c) => `<span class="stat-chip">${c}</span>`).join("");
+      captionMain.textContent = ch.narration;
+      captionSub.textContent = ch.caption;
+
+      if (ch.spotlight) {
+        spotlightHeading.textContent = ch.spotlight.heading;
+        spotlightBody.textContent = ch.spotlight.body;
+        spotlightTags.innerHTML = ch.spotlight.tags.map((t) => `<span class="spotlight-tag">${t}</span>`).join("");
+        spotlightBanner.classList.add("visible");
+      } else {
+        spotlightBanner.classList.remove("visible");
+      }
+
+      crossfadeShot(ch);
+      renderHotspots(ch);
+
+      if (ch.waypoints && ch.waypoints[0]) {
+        const w = ch.waypoints[0];
+        movePointer(w.x, w.y, w.label, false);
+      }
+
+      // Load Gemini TTS MP3
+      usingFallbackTTS = false;
+      fallbackElapsed = 0;
+      audioEl.pause();
+      audioEl.src = ch.audio;
+      audioEl.playbackRate = playbackRate;
+      audioEl.muted = isMuted;
+
+      if (autoPlay) {
+        playKeynote();
+      } else {
+        isPlaying = false;
+        updatePlayUI();
+        updateTimelineUI(ch.startAt);
+      }
+    }
+
+    function playKeynote() {
+      dismissOverlay();
+      inspectorCard.classList.remove("open");
+      initAudioGraph();
+      isPlaying = true;
+      updatePlayUI();
+
+      if (usingFallbackTTS) {
+        fallbackStartTs = performance.now() - fallbackElapsed * 1000;
+        return;
+      }
+
+      const playPromise = audioEl.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          audioSourceBadge.textContent = "🎙️ Gemini 2.5 Flash TTS Studio Audio";
+          audioSourceBadge.classList.remove("fallback");
+        }).catch(() => {
+          // If MP3 failed (e.g. unauthenticated redirect on localhost or autoplay restriction), fallback cleanly
+          if (isPlaying) speakFallback(CHAPTERS[currentIdx]);
+        });
+      }
+    }
+
+    function pauseKeynote() {
+      isPlaying = false;
+      updatePlayUI();
+      audioEl.pause();
+      if (usingFallbackTTS) {
+        fallbackElapsed = (performance.now() - fallbackStartTs) / 1000;
+        stopSpeechFallback();
+      }
+    }
+
+    function updatePlayUI() {
+      playPauseBtn.textContent = isPlaying ? "⏸" : "▶";
+      novaPip.classList.toggle("speaking", isPlaying);
+    }
+
+    function updateTimelineUI(globalSec) {
+      const clamped = Math.max(0, Math.min(totalDuration, globalSec));
+      timelineFill.style.width = `${(clamped / totalDuration) * 100}%`;
+      currentTimeLabel.textContent = fmtTime(clamped);
+    }
+
+    audioEl.addEventListener("error", () => {
+      if (isPlaying && !usingFallbackTTS) {
+        speakFallback(CHAPTERS[currentIdx]);
+      }
+    });
+
+    audioEl.addEventListener("ended", () => {
+      if (currentIdx < CHAPTERS.length - 1) {
+        loadChapter(currentIdx + 1, true);
+      } else {
+        isPlaying = false;
+        updatePlayUI();
+        if (isRecording) stopRecording();
+      }
+    });
+
+    // Main Animation Loop (Timeline + Waypoints + Real Audio-Reactive Waveform + Video Recorder)
+    let animPhase = 0;
+    function tick() {
+      requestAnimationFrame(tick);
+      animPhase += 0.14;
+      const ch = CHAPTERS[currentIdx];
+
+      let chapterElapsed = 0;
+      let chapterDur = ch.duration;
+
+      if (usingFallbackTTS) {
+        if (isPlaying) {
+          chapterElapsed = ((performance.now() - fallbackStartTs) / 1000) * playbackRate;
+          if (chapterElapsed >= chapterDur) {
+            if (currentIdx < CHAPTERS.length - 1) {
+              loadChapter(currentIdx + 1, true);
+            } else {
+              pauseKeynote();
+              if (isRecording) stopRecording();
+            }
+            return;
+          }
+        } else {
+          chapterElapsed = fallbackElapsed;
+        }
+      } else {
+        chapterElapsed = audioEl.currentTime || 0;
+        if (audioEl.duration && isFinite(audioEl.duration)) {
+          chapterDur = audioEl.duration;
+        }
+      }
+
+      if (isPlaying) {
+        updateTimelineUI(ch.startAt + Math.min(chapterElapsed, ch.duration));
+        const progress = Math.min(1, chapterElapsed / Math.max(1, chapterDur));
+
+        // Trigger pointer waypoints
+        if (ch.waypoints) {
+          for (let i = ch.waypoints.length - 1; i >= 0; i--) {
+            if (progress >= ch.waypoints[i].t) {
+              if (lastWaypointIdx !== i) {
+                lastWaypointIdx = i;
+                const w = ch.waypoints[i];
+                movePointer(w.x, w.y, w.label, w.click);
+              }
+              break;
+            }
+          }
+        }
+      }
+
+      // Drive Nova waveform bars (real Web Audio AnalyserNode or smooth synthetic speech envelope)
+      if (isPlaying && !isMuted && analyser && freqData && !usingFallbackTTS) {
+        analyser.getByteFrequencyData(freqData);
+        let energySum = 0;
+        for (let i = 0; i < waveBars.length; i++) {
+          const val = freqData[i + 1] || 0;
+          energySum += val;
+          const h = Math.max(4, Math.min(18, (val / 255) * 20));
+          waveBars[i].style.height = `${h}px`;
+        }
+        // If CORS/file:// yields zeros, gently fall back to synthetic pulse
+        if (energySum === 0) {
+          waveBars.forEach((b, i) => {
+            const h = 5 + Math.abs(Math.sin(animPhase + i * 0.65)) * 11;
+            b.style.height = `${h.toFixed(1)}px`;
+          });
+        }
+      } else if (isPlaying) {
+        waveBars.forEach((b, i) => {
+          const h = 5 + Math.abs(Math.sin(animPhase + i * 0.65)) * 11;
+          b.style.height = `${h.toFixed(1)}px`;
+        });
+      } else {
+        waveBars.forEach((b) => { b.style.height = "4px"; });
+      }
+
+      if (isRecording) {
+        drawRecorderFrame(ch);
+      }
+    }
+    requestAnimationFrame(tick);
+
+    // Controls Listeners
+    document.getElementById("startKeynoteBtn").addEventListener("click", () => {
+      dismissOverlay();
+      loadChapter(0, true);
+    });
+    document.getElementById("exploreOnlyBtn").addEventListener("click", () => {
+      dismissOverlay();
+      loadChapter(0, false);
+    });
+    playPauseBtn.addEventListener("click", () => {
+      if (isPlaying) pauseKeynote();
+      else playKeynote();
+    });
+    prevBtn.addEventListener("click", () => loadChapter(currentIdx - 1, isPlaying));
+    nextBtn.addEventListener("click", () => loadChapter(currentIdx + 1, isPlaying));
+
+    const SPEEDS = [1.0, 1.25, 1.5];
+    let speedIdx = 0;
+    speedBtn.addEventListener("click", () => {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      playbackRate = SPEEDS[speedIdx];
+      audioEl.playbackRate = playbackRate;
+      speedBtn.textContent = `${playbackRate.toFixed(playbackRate === 1.25 ? 2 : 1)}×`;
+    });
+
+    muteBtn.addEventListener("click", () => {
+      isMuted = !isMuted;
+      audioEl.muted = isMuted;
+      if (isMuted) stopSpeechFallback();
+      muteBtn.textContent = isMuted ? "🔇 Muted" : "🔊 Voice On";
+      muteBtn.classList.toggle("active", !isMuted);
+    });
+
+    hotspotsToggle.addEventListener("click", () => {
+      const on = hotspotsToggle.classList.toggle("active");
+      hotspotLayer.classList.toggle("hidden", !on);
+    });
+
+    captionsToggle.addEventListener("click", () => {
+      const on = captionsToggle.classList.toggle("active");
+      captionBox.classList.toggle("hidden", !on);
+    });
+
+    fullscreenBtn.addEventListener("click", () => {
+      const vp = document.getElementById("stageViewport");
+      if (!document.fullscreenElement) vp.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    inspectorResumeBtn.addEventListener("click", () => {
+      inspectorCard.classList.remove("open");
+      playKeynote();
+    });
+    inspectorAskBtn.addEventListener("click", () => {
+      inspectorCard.classList.remove("open");
+      switchPanelTab("ask");
+      handleAskNova(`Tell me more about ${currentInspectorTopic}`);
+    });
+
+    // Timeline Scrubber click
+    timelineTrack.addEventListener("click", (e) => {
+      const rect = timelineTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const targetSec = ratio * totalDuration;
+      let targetIdx = 0;
+      for (let i = 0; i < CHAPTERS.length; i++) {
+        if (targetSec >= CHAPTERS[i].startAt) targetIdx = i;
+      }
+      const offsetInChapter = targetSec - CHAPTERS[targetIdx].startAt;
+      dismissOverlay();
+      loadChapter(targetIdx, isPlaying);
+      if (!usingFallbackTTS) {
+        audioEl.addEventListener("loadedmetadata", () => {
+          audioEl.currentTime = Math.min(offsetInChapter, Math.max(0, audioEl.duration - 0.5));
+        }, { once: true });
+      }
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement === qaInput) return;
+      if (e.code === "Space") { e.preventDefault(); isPlaying ? pauseKeynote() : playKeynote(); }
+      else if (e.code === "ArrowRight") loadChapter(currentIdx + 1, isPlaying);
+      else if (e.code === "ArrowLeft") loadChapter(currentIdx - 1, isPlaying);
+      else if (e.key.toLowerCase() === "h") hotspotsToggle.click();
+      else if (e.key.toLowerCase() === "c") captionsToggle.click();
+      else if (e.key.toLowerCase() === "f") fullscreenBtn.click();
+    });
+
+    // Side panel tab switching
+    function switchPanelTab(tabName) {
+      document.querySelectorAll(".panel-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-body").forEach((b) => {
+        b.classList.toggle("active", b.id === `tab-${tabName}`);
+      });
+    }
+    document.querySelectorAll(".panel-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchPanelTab(btn.dataset.tab));
+    });
+
+    // Ask Nova Knowledge Base
+    const NOVA_KB = [
+      {
+        keys: ["byok", "key", "expire", "router", "provider", "ollama", "openai", "gemini", "model"],
+        chapterIdx: 1,
+        answer: "AI Suite 2.0 routes every studio through lib/ai-router.ts across Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, OpenAI, local Ollama, and Spring AI. With Universal BYOK, anyone can click the API Keys icon in the navbar to paste their own Gemini or OpenAI key into browser sessionStorage (sent via x-gemini-key / x-openai-key headers) — and creative studios even fall back to free Pollinations & offline Web Audio synthesis if keys aren't set."
+      },
+      {
+        keys: ["song", "lyric", "sing", "sung", "music", "lyria", "wav", "synth"],
+        chapterIdx: 12,
+        answer: "Music Studio 2.0 now includes a dedicated Sung Song Generation mode powered by Google Lyria models (lyria-3-pro-preview / lyria-3.5 / lyria-4) that actually sings your custom lyrics with full musical backing, plus a 5-track Web Audio Vocal + Instrumental synthesizer with timed karaoke lyrics, a 60 FPS visualizer, and 1-click .WAV export!"
+      },
+      {
+        keys: ["rag", "pdf", "doc", "citation", "hallucinat", "bm25"],
+        chapterIdx: 5,
+        answer: "Document RAG Studio supports real PDF, Markdown, and text uploads via /api/v2/rag/parse-pdf (using pdf-parse). It chunks your document, ranks top passages with BM25/TF-IDF scoring, and grounds the LLM strictly on those excerpts with clickable inline [1] [2] citations and relevance scores."
+      },
+      {
+        keys: ["quiz", "study", "domain", "hint", "flashcard", "everyone", "universal"],
+        chapterIdx: 8,
+        answer: "Smart Quiz 2.0 is built for everyone — spanning 8 universal domains (Science, World History, Finance, Health, Literature, Pop Culture, Tech & General Trivia) plus any Custom Topic or pasted notes. It adds 50/50 AI Hints, Study Flashcard mode, Streak Badges, accuracy rings, and 1-click Weak-Subtopic Drills."
+      },
+      {
+        keys: ["video", "webm", "motion", "storyboard", "ken burns"],
+        chapterIdx: 12,
+        answer: "Video Studio 2.0 generates an AI multi-scene storyboard AND real custom illustrations for every scene (via Nano Banana / Pollinations), then renders them on an HTML5 Canvas with Ken Burns pan/zoom motion, synchronized captions, AI voiceover, and 1-click .WebM export."
+      },
+      {
+        keys: ["image", "nano", "banana", "photo", "lightbox", "style"],
+        chapterIdx: 11,
+        answer: "Image Studio 2.0 pairs an AI Prompt Enhancer and 6 artistic style presets with Google's Nano Banana Pro & Nano Banana 3 image models (with Flux/Pollinations high-res fallback), complete with fullscreen Lightbox zoom, PNG download, and a persistent gallery."
+      },
+      {
+        keys: ["code", "sandbox", "preview", "refactor", "test"],
+        chapterIdx: 4,
+        answer: "Code Studio 2.0 features 1-click Explain, Refactor, Bug Audit, and Unit Test generation, plus an embedded sandboxed HTML/CSS/JS Live Preview iframe so generated web prototypes run immediately beside the code."
+      },
+      {
+        keys: ["podcast", "youtube", "transcript", "email", "smtp", "agent", "workflow"],
+        chapterIdx: 6,
+        answer: "Agentic Workflow Studio chains 3 autonomous steps (Spec → Starter Code → Launch Email) exportable to Markdown. Podcast Condenser 2.0 extracts YouTube transcripts self-contained inside Next.js with timestamped chapters & Q&A, and Email Composer 2.0 crafts tone-tuned drafts with mailto + Spring Boot SMTP dispatch."
+      },
+      {
+        keys: ["deploy", "github", "kaggle", "backup", "security", "backend", "spring"],
+        chapterIdx: 13,
+        answer: "AI Suite 2.0 is open-source at github.com/Damncoolcoder/ai-suite-2.0 with a hardened Spring Boot 3.4 backend (Clerk JWT verification, Bucket4j rate limiting, zero hardcoded secrets) and 1-click JSON Workspace Backup & Restore. It deploys directly to Vercel with zero extra microservices."
+      }
+    ];
+
+    function appendQABubble(role, html) {
+      const div = document.createElement("div");
+      div.className = `qa-bubble ${role}`;
+      div.innerHTML = html;
+      qaMessages.appendChild(div);
+      qaMessages.scrollTop = qaMessages.scrollHeight;
+      return div;
+    }
+
+    function handleAskNova(question) {
+      const q = question.trim();
+      if (!q) return;
+      appendQABubble("user", q.replace(/</g, "&lt;"));
+
+      const lower = q.toLowerCase();
+      let best = NOVA_KB[0];
+      let bestScore = -1;
+      for (const entry of NOVA_KB) {
+        let score = 0;
+        for (const k of entry.keys) {
+          if (lower.includes(k)) score += 2;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          best = entry;
+        }
+      }
+
+      const targetCh = CHAPTERS[best.chapterIdx];
+      const bubble = appendQABubble(
+        "nova",
+        `<strong>Nova:</strong> ${best.answer}<br/><button class="qa-jump">▶ Jump to Chapter ${targetCh.num}: ${targetCh.title}</button>`
+      );
+      bubble.querySelector(".qa-jump").addEventListener("click", () => {
+        dismissOverlay();
+        loadChapter(best.chapterIdx, true);
+      });
+    }
+
+    qaForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleAskNova(qaInput.value);
+      qaInput.value = "";
+    });
+    document.querySelectorAll(".qa-chip").forEach((chip) => {
+      chip.addEventListener("click", () => handleAskNova(chip.dataset.q));
+    });
+
+    // 1-Click .WebM Launch Video Exporter (Canvas + Gemini Audio Stream)
+    const exportCanvas = document.getElementById("exportCanvas");
+    const exportCtx = exportCanvas.getContext("2d");
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let isRecording = false;
+
+    function drawRecorderFrame(ch) {
+      const W = exportCanvas.width;
+      const H = exportCanvas.height;
+      exportCtx.fillStyle = "#05070e";
+      exportCtx.fillRect(0, 0, W, H);
+
+      const activeImg = activeShotIsA ? shotA : shotB;
+      if (activeImg && activeImg.complete && activeImg.naturalWidth > 0) {
+        const scale = 1.03 + Math.sin(animPhase * 0.05) * 0.025;
+        const dw = W * scale;
+        const dh = H * scale;
+        exportCtx.drawImage(activeImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      }
+
+      // Vignette gradient
+      const g = exportCtx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, "rgba(4,6,14,0.72)");
+      g.addColorStop(0.22, "rgba(4,6,14,0.05)");
+      g.addColorStop(0.75, "rgba(4,6,14,0.08)");
+      g.addColorStop(1, "rgba(4,6,14,0.9)");
+      exportCtx.fillStyle = g;
+      exportCtx.fillRect(0, 0, W, H);
+
+      // Top badge
+      exportCtx.fillStyle = "rgba(8,13,28,0.82)";
+      exportCtx.fillRect(28, 24, 580, 62);
+      exportCtx.fillStyle = "#67e8f9";
+      exportCtx.font = "bold 13px Inter, Segoe UI, sans-serif";
+      exportCtx.fillText(`CHAPTER ${ch.num} / 14  •  ${ch.category}`, 44, 48);
+      exportCtx.fillStyle = "#ffffff";
+      exportCtx.font = "bold 21px Inter, Segoe UI, sans-serif";
+      exportCtx.fillText(ch.title, 44, 74);
+
+      // Laser pointer
+      const px = (parseFloat(laserPointer.style.left) / 100) * W;
+      const py = (parseFloat(laserPointer.style.top) / 100) * H;
+      exportCtx.save();
+      exportCtx.beginPath();
+      exportCtx.arc(px, py, 14, 0, Math.PI * 2);
+      exportCtx.fillStyle = "rgba(34,211,238,0.32)";
+      exportCtx.fill();
+      exportCtx.beginPath();
+      exportCtx.arc(px, py, 6, 0, Math.PI * 2);
+      exportCtx.fillStyle = "#22d3ee";
+      exportCtx.fill();
+      exportCtx.restore();
+
+      // Bottom caption bar
+      exportCtx.fillStyle = "rgba(6,10,22,0.86)";
+      exportCtx.fillRect(28, H - 96, W - 56, 70);
+      exportCtx.fillStyle = "#67e8f9";
+      exportCtx.font = "bold 14px Inter, Segoe UI, sans-serif";
+      exportCtx.fillText("NOVA • AI LAUNCH HOST", 46, H - 70);
+      exportCtx.fillStyle = "#f8fafc";
+      exportCtx.font = "16px Inter, Segoe UI, sans-serif";
+      const line = ch.caption.length > 102 ? ch.caption.slice(0, 100) + "…" : ch.caption;
+      exportCtx.fillText(line, 46, H - 44);
+    }
+
+    function startRecording() {
+      initAudioGraph();
+      const canvasStream = exportCanvas.captureStream(30);
+      const tracks = [...canvasStream.getVideoTracks()];
+      if (mediaDestNode && mediaDestNode.stream.getAudioTracks().length > 0) {
+        tracks.push(...mediaDestNode.stream.getAudioTracks());
+      }
+      const combined = new MediaStream(tracks);
+      recordedChunks = [];
+      const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
+        ? "video/webm;codecs=vp9,opus"
+        : "video/webm";
+      mediaRecorder = new MediaRecorder(combined, { mimeType: mime });
+      mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(recordedChunks, { type: "video/webm" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ai-suite-2-0-product-launch.webm";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      };
+      mediaRecorder.start(400);
+      isRecording = true;
+      recordBtn.classList.add("recording");
+      recordBtn.textContent = "⏹ Stop & Save .WebM";
+      if (!isPlaying) playKeynote();
+    }
+
+    function stopRecording() {
+      isRecording = false;
+      recordBtn.classList.remove("recording");
+      recordBtn.textContent = "⏺ Export .WebM";
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      }
+    }
+
+    recordBtn.addEventListener("click", () => {
+      if (isRecording) stopRecording();
+      else startRecording();
+    });
+
+    // Initialize chapter 1 visuals cleanly
+    loadChapter(0, false);
+  </script>
+</body>
+</html>
